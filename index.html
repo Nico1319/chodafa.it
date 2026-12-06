@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c'ho da fa — il merch di chi non può</title>
+<meta name="description" content="c'ho da fa: t-shirt, felpe, cappellini e altro per chi ha sempre una scusa pronta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#ffe500; --pink:#ff2d95; --blue:#2f5bff; --green:#00e07a; --orange:#ff6a1a;
+    --ink:#111111; --white:#ffffff;
+    --font:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+    --b:3px solid var(--ink);
+    --shadow:5px 5px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--yellow);color:var(--ink);line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{letter-spacing:-.04em;line-height:.95;font-weight:800}
+  h2{font-size:clamp(2.4rem,7vw,4.6rem)}
+
+  /* Bottoni e sticker */
+  .btn{display:inline-block;font:800 1.05rem var(--font);background:var(--ink);color:var(--yellow);text-decoration:none;padding:15px 26px;border:var(--b);border-radius:999px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.pink{background:var(--pink);color:var(--white)}
+  .btn.white{background:var(--white);color:var(--ink)}
+  .sticker{display:inline-block;font-weight:800;font-size:1rem;padding:9px 16px;border:var(--b);border-radius:999px;box-shadow:3px 3px 0 var(--ink);background:var(--white)}
+
+  /* Ticker */
+  .ticker{background:var(--ink);color:var(--yellow);overflow:hidden;white-space:nowrap;border-bottom:var(--b)}
+  .ticker div{display:inline-block;padding:10px 0;font-weight:800;font-size:1rem;animation:run 28s linear infinite}
+  .ticker span{margin:0 18px}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  /* Nav */
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
+  .logo{font-weight:800;font-size:1.7rem;letter-spacing:-.05em;text-decoration:none;background:var(--ink);color:var(--yellow);padding:4px 14px;border-radius:12px;transform:rotate(-2deg);display:inline-block}
+  .nav nav{display:flex;gap:10px;flex-wrap:wrap}
+  .nav nav a{font-weight:700;text-decoration:none;padding:8px 14px;border-radius:999px;border:2px solid transparent}
+  .nav nav a:hover{border-color:var(--ink);background:var(--white)}
+
+  /* Hero */
+  .hero{padding:30px 0 70px;text-align:center}
+  .hero .tags{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .hero .tags .sticker:nth-child(1){background:var(--pink);color:#fff;transform:rotate(-4deg)}
+  .hero .tags .sticker:nth-child(2){background:var(--green);transform:rotate(3deg)}
+  .hero .tags .sticker:nth-child(3){background:var(--blue);color:#fff;transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(4.2rem,19vw,14rem);line-height:.82;text-shadow:6px 6px 0 var(--pink);padding-bottom:.08em}
+  .hero h1 em{font-style:normal;display:block;-webkit-text-stroke:0}
+  .hero p{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;max-width:30ch;margin:28px auto 30px}
+  .hero .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  /* Scuse */
+  .excuses{background:var(--pink);color:#fff;border-top:var(--b);border-bottom:var(--b);padding:80px 0}
+  .excuses h2{margin-bottom:12px}
+  .excuses .lead{font-size:1.2rem;font-weight:600;max-width:42ch;margin-bottom:38px}
+  .bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+  .bubble{background:#fff;color:var(--ink);border:var(--b);border-radius:24px 24px 24px 4px;padding:22px;box-shadow:var(--shadow);font-weight:700;font-size:1.15rem}
+  .bubble small{display:block;margin-top:10px;font-weight:600;color:#6b6b6b;font-size:.9rem}
+  .bubble:nth-child(odd){transform:rotate(-1.5deg)}
+  .bubble:nth-child(even){transform:rotate(1.5deg);border-radius:24px 24px 4px 24px}
+
+  /* Shop */
+  .shop{padding:90px 0}
+  .shop-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+  .shop-head p{font-weight:700;font-size:1.15rem;max-width:30ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
+  .card{background:#fff;border:var(--b);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+  .card:hover{transform:translateY(-6px) rotate(-1deg)}
+  .pic{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:var(--tint);border-bottom:var(--b)}
+  .pic svg{width:74%;height:auto;font-family:var(--font)}
+  .pic .sticker{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--yellow);font-size:.85rem;transform:rotate(-5deg)}
+  .info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .info h3{font-size:1.4rem}
+  .info p{font-weight:500;color:#444;flex:1}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+  .price{font-weight:800;font-size:1.25rem}
+  .info .btn{padding:10px 18px;font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+
+  /* Generatore */
+  .gen{background:var(--blue);color:#fff;border-top:var(--b);border-bottom:var(--b);padding:90px 0;text-align:center}
+  .gen h2{margin-bottom:14px}
+  .gen p.lead{font-weight:600;font-size:1.2rem;margin-bottom:34px}
+  .scusa{background:#fff;color:var(--ink);border:var(--b);border-radius:28px;box-shadow:8px 8px 0 var(--ink);max-width:640px;margin:0 auto 34px;padding:38px 26px;font-weight:800;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.1;min-height:170px;display:grid;place-items:center;letter-spacing:-.03em}
+
+  /* Dizionario */
+  .dict{padding:90px 0}
+  .dict-card{background:#fff;border:var(--b);border-radius:26px;box-shadow:var(--shadow);padding:34px;max-width:760px;margin:0 auto;transform:rotate(-1deg)}
+  .dict-card .w{font-size:clamp(2.6rem,8vw,4.4rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+  .dict-card .t{color:#666;font-weight:600;margin:6px 0 18px}
+  .dict-card ol{padding-left:22px;display:grid;gap:10px;font-size:1.1rem;font-weight:500}
+  .dict-card ol li::marker{font-weight:800}
+  .dict-card .ex{margin-top:20px;padding:14px 18px;background:var(--yellow);border:var(--b);border-radius:16px;font-weight:700}
+
+  /* Perché */
+  .why{background:var(--green);border-top:var(--b);border-bottom:var(--b);padding:80px 0}
+  .why h2{margin-bottom:34px}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .why-grid div{background:#fff;border:var(--b);border-radius:22px;box-shadow:var(--shadow);padding:24px}
+  .why-grid h3{font-size:1.5rem;margin-bottom:8px}
+  .why-grid .e{font-size:2.2rem;display:block;margin-bottom:8px}
+
+  /* Drop */
+  .drop{background:var(--ink);color:#fff;padding:90px 0;text-align:center}
+  .drop h2{color:var(--yellow)}
+  .drop p{max-width:40ch;margin:16px auto 30px;font-weight:600;font-size:1.15rem;color:#ddd}
+  .form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:620px;margin:0 auto}
+  .form input{flex:1 1 260px;font:700 1.05rem var(--font);padding:15px 22px;border-radius:999px;border:var(--b);background:#fff;color:var(--ink)}
+  .msg{margin-top:18px;min-height:1.6em;font-weight:800;color:var(--green)}
+
+  /* Footer */
+  footer{padding:60px 0 28px;text-align:center}
+  footer .big{font-size:clamp(3.4rem,16vw,11rem);font-weight:800;letter-spacing:-.06em;line-height:.85}
+  footer .small{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700}
+
+  @media (max-width:640px){ .nav nav a{padding:6px 10px} .dict-card{padding:24px} }
+  @media (prefers-reduced-motion:reduce){
+    .ticker div{animation:none} html{scroll-behavior:auto} .btn,.card{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<header class="wrap nav">
+  <a class="logo" href="#">c'ho da fa</a>
+  <nav>
+    <a href="#scuse">Scuse</a>
+    <a href="#shop">Merch</a>
+    <a href="#generatore">Generatore</a>
+    <a href="#avviso">Drop</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="tags">
+        <span class="sticker">Il tormentone</span>
+        <span class="sticker">Drop 01 in arrivo</span>
+        <span class="sticker">100% scuse vere</span>
+      </div>
+      <h1>c'ho<em>da fa.</em></h1>
+      <p>Il merch per quelli che non possono mai. Neanche stasera.</p>
+      <div class="cta">
+        <a class="btn pink" href="#shop">Guarda il merch</a>
+        <a class="btn white" href="#generatore">Dammi una scusa</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="excuses" id="scuse">
+    <div class="wrap">
+      <h2>Le scuse<br>ufficiali.</h2>
+      <p class="lead">Nate in un gruppo di amici, diventate legge. Funzionano sempre. Quasi.</p>
+      <div class="bubbles">
+        <div class="bubble">“Stasera esci?”<br>“C'ho da fa.”<small>Risposta da 10 e lode</small></div>
+        <div class="bubble">“Hai studiato?”<br>“C'ho da fa.”<small>Non ha detto cosa</small></div>
+        <div class="bubble">“Mi aiuti a traslocare?”<br>“C'ho da fa.”<small>Mai stato più vero</small></div>
+        <div class="bubble">“Domani c'è la cena.”<br>“C'ho da fa.”<small>Anche domani. Anche dopodomani.</small></div>
+        <div class="bubble">“Ma che fai di bello?”<br>“C'ho da fa.”<small>Spoiler: niente</small></div>
+        <div class="bubble">“Hai visto il messaggio?”<br>“C'ho da fa.”<small>Visualizzato alle 14:02</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <div class="shop-head">
+        <h2>Il merch.<br>Quasi pronto.</h2>
+        <p>Queste sono anteprime. Quelle vere arrivano col primo drop.</p>
+      </div>
+      <div class="grid" id="products"></div>
+    </div>
+  </section>
+
+  <section class="gen" id="generatore">
+    <div class="wrap">
+      <h2>Generatore<br>di scuse.</h2>
+      <p class="lead">Ti serve una scusa? Premi il bottone. Poi non dire che non ti abbiamo aiutato.</p>
+      <div class="scusa" id="scusa" aria-live="polite">Premi il bottone e scopri perché non puoi.</div>
+      <button class="btn pink" id="nuova" type="button">Nuova scusa</button>
+    </div>
+  </section>
+
+  <section class="dict">
+    <div class="wrap">
+      <div class="dict-card">
+        <div class="w">c'ho da fa</div>
+        <div class="t">loc. verb. · romanesco · pron. “cio da fà”</div>
+        <ol>
+          <li>Risposta universale a qualsiasi invito, richiesta o domanda scomoda.</li>
+          <li>Stato d'animo di chi ha mille cose da fare e ne sta facendo zero.</li>
+          <li>Motto di un gruppo di amici, poi tormentone, poi merch.</li>
+        </ol>
+        <div class="ex">Esempio: “Vieni a pranzo da mia nonna?” “Eh, c'ho da fa.”</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2>Perché<br>comprarlo.</h2>
+      <div class="why-grid">
+        <div><span class="e">🗣️</span><h3>Parla per te</h3><p>Niente più spiegazioni. Lo leggono e capiscono.</p></div>
+        <div><span class="e">😂</span><h3>Fa ridere</h3><p>Garantito dal gruppo di amici che l'ha inventato.</p></div>
+        <div><span class="e">🎁</span><h3>Regalo perfetto</h3><p>Per l'amico che non c'è mai. Cioè tutti.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="drop" id="avviso">
+    <div class="wrap">
+      <h2>Entra nella lista.</h2>
+      <p>Scrivi la tua mail e ti avvisiamo appena esce il primo drop. Niente spam, c'abbiamo da fa.</p>
+      <form class="form" id="notify" novalidate>
+        <label for="email" style="position:absolute;left:-9999px">Email</label>
+        <input id="email" type="email" placeholder="la-tua@email.it" required>
+        <button class="btn pink" type="submit">Avvisami</button>
+      </form>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">c'ho da fa</div>
+    <div class="small"><span>© <span id="year"></span> c'ho da fa</span><span>Fatto da gente che aveva da fa.</span></div>
+  </div>
+</footer>
+
+<script>
+  /* ====== TICKER ====== */
+  const tickText = ["c'ho da fa","non posso","ci vediamo dopo","magari un'altra volta","c'ho da fa","sto in riunione","poi ti faccio sapere"];
+  const tickHTML = tickText.map(t => `<span>${t}</span><span>★</span>`).join("");
+  document.getElementById('tick').innerHTML = tickHTML + tickHTML + tickHTML + tickHTML;
+
+  /* ====== CATALOGO ======
+     Per aggiungere un prodotto: aggiungi un oggetto all'array.
+     type: tee | hoodie | cap | tote | sticker | bottle
+     Quando hai le foto vere aggiungi img: "foto.jpg". link: pagina d'acquisto. */
+  const PRODUCTS = [
+    { name:"T-shirt “c'ho da fa”", desc:"Cotone pesante, scritta enorme sul petto.", price:"€25", type:"tee",    tint:"#ff2d95", fill:"#ffe500", ink:"#111", badge:"Best seller", link:"#avviso" },
+    { name:"Felpa col cappuccio",  desc:"Calda, comoda, perfetta per non uscire.",     price:"€45", type:"hoodie", tint:"#2f5bff", fill:"#00e07a", ink:"#111", badge:"Nuovo",        link:"#avviso" },
+    { name:"Cappellino",           desc:"Per nascondere la faccia di chi ti invita.",  price:"€20", type:"cap",    tint:"#00e07a", fill:"#ff2d95", ink:"#fff", badge:"Hit",          link:"#avviso" },
+    { name:"Tote bag",             desc:"Ci metti tutto. Tranne le cose da fare.",     price:"€14", type:"tote",   tint:"#ff6a1a", fill:"#ffffff", ink:"#111", badge:"In arrivo",    link:"#avviso" },
+    { name:"Pack sticker",         desc:"10 adesivi per il telefono, il casco, il frigo.", price:"€6", type:"sticker", tint:"#ffe500", fill:"#2f5bff", ink:"#fff", badge:"Pochi euro", link:"#avviso" },
+    { name:"Borraccia",            desc:"Idratati mentre non fai niente.",             price:"€18", type:"bottle", tint:"#ff2d95", fill:"#00e07a", ink:"#111", badge:"Presto",       link:"#avviso" }
+  ];
+
+  const SHAPES = {
+    tee:`<path d="M60 30 85 40Q100 54 115 40L140 30 182 62 158 90 145 80V172H55V80L42 90 18 62Z"/>
+         <text x="100" y="112" text-anchor="middle" font-size="17" font-weight="800" fill="INK" stroke="none">c'ho da fa</text>`,
+    hoodie:`<path d="M62 40Q100 66 138 40L172 62 188 152 158 158 148 112V174H52V112L42 158 12 152 28 62Z"/>
+         <path d="M76 34Q100 8 124 34Q100 54 76 34Z" fill="#00000022"/>
+         <rect x="72" y="126" width="56" height="30" rx="8" fill="#00000018"/>
+         <text x="100" y="108" text-anchor="middle" font-size="16" font-weight="800" fill="INK" stroke="none">c'ho da fa</text>`,
+    cap:`<path d="M38 128Q38 54 104 54Q164 54 168 128Z"/>
+         <path d="M150 124Q198 126 192 146Q152 148 118 136Z"/>
+         <text x="104" y="106" text-anchor="middle" font-size="14" font-weight="800" fill="INK" stroke="none">c'ho da fa</text>`,
+    tote:`<path d="M58 80H142L150 180H50Z"/>
+         <path d="M80 80V58Q100 28 120 58V80" fill="none" stroke-width="7"/>
+         <text x="100" y="134" text-anchor="middle" font-size="19" font-weight="800" fill="INK" stroke="none">c'ho</text>
+         <text x="100" y="156" text-anchor="middle" font-size="19" font-weight="800" fill="INK" stroke="none">da fa</text>`,
+    sticker:`<circle cx="100" cy="100" r="72"/>
+         <text x="100" y="98" text-anchor="middle" font-size="26" font-weight="800" fill="INK" stroke="none">c'ho</text>
+         <text x="100" y="124" text-anchor="middle" font-size="26" font-weight="800" fill="INK" stroke="none">da fa</text>`,
+    bottle:`<rect x="76" y="56" width="48" height="126" rx="14"/>
+         <rect x="86" y="30" width="28" height="30" rx="7"/>
+         <text transform="rotate(-90 100 120)" x="100" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="INK" stroke="none">c'ho da fa</text>`
+  };
+
+  const grid = document.getElementById('products');
+  PRODUCTS.forEach(p => {
+    const shape = (SHAPES[p.type] || SHAPES.tee).replace(/INK/g, p.ink);
+    const visual = p.img
+      ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`
+      : `<svg viewBox="0 0 200 200" fill="${p.fill}" stroke="#111" stroke-width="4" stroke-linejoin="round" role="img" aria-label="${p.name} (anteprima)">${shape}</svg>`;
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="pic" style="--tint:${p.tint}"><span class="sticker">${p.badge}</span>${visual}</div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="row"><span class="price">${p.price}</span><a class="btn" href="${p.link}">Avvisami</a></div>
+      </div>`;
+    grid.appendChild(el);
+  });
+
+  /* ====== GENERATORE DI SCUSE ====== */
+  const SCUSE = [
+    "Stasera non posso: c'ho da fa.",
+    "Eh, sto a fa na cosa importante. Non so quale.",
+    "Mi piacerebbe, ma c'ho da fa.",
+    "Ho il gatto che c'ha da fa. E io pure.",
+    "Sto in riunione. Con me stesso.",
+    "Devo fa una cosa. Poi n'altra. Poi riposo.",
+    "Domani. Forse. Vediamo. C'ho da fa.",
+    "Non ho visto il messaggio. C'avevo da fa.",
+    "Sto in mezzo a un casino. Non posso parlà.",
+    "Te chiamo dopo. (Non ti chiamo.)",
+    "C'ho il divano che m'aspetta, non posso lascialo solo.",
+    "Eh no, oggi proprio no: c'ho da fa."
+  ];
+  const out = document.getElementById('scusa');
+  let last = -1;
+  function nuova(){
+    let i; do { i = Math.floor(Math.random()*SCUSE.length); } while (i === last);
+    last = i; out.textContent = SCUSE[i];
+  }
+  document.getElementById('nuova').addEventListener('click', nuova);
+
+  /* ====== FORM ======
+     Per ora mostra solo un messaggio. Collega Mailchimp, Brevo, Formspree ecc. per salvare le mail. */
+  document.getElementById('notify').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('email').value.trim();
+    document.getElementById('msg').textContent =
+      /^\S+@\S+\.\S+$/.test(v) ? "Fatto! Ti scriviamo appena si può. (Dopo che c'avremo da fa.)" : "Ehi, controlla l'email: manca qualcosa.";
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
